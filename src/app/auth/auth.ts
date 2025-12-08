@@ -1,22 +1,21 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { User } from '../models/user';
 import { Router } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { FormsModule  } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-auth',
-  imports: [FormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './auth.html',
   styleUrl: './auth.css',
 })
 export class AuthComponent {
-  username: string = "";
-  password: string = "";
-  user: User = {username: this.username, password: this.password}
+  user: User = {pseudo: '', password: ''}
   message: string = ""
   router = inject(Router)
   seConnecter(){
-    if(this.username && this.password){
+    if(this.user){
       localStorage.setItem("user", JSON.stringify(this.user))
       this.router.navigateByUrl('/');
     } else {
