@@ -1,0 +1,26 @@
+.headerContainer {
+  height: 100px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  background-color: #f3e8d8;
+}
+
+.navBar {
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+a:not(:first-child) {
+  margin-left: 20px;
+}
+
+a:not(:first-child):before {
+  content: "|";
+  margin-right: 20px;
+}
