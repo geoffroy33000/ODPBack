@@ -1,14 +1,13 @@
-import { Component, inject, input, signal } from '@angular/core';
-import { User } from '../models/user';
-import { Router } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { User } from '../../models/user';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { AuthService } from './service';
-import { catchError } from 'rxjs';
+import { UserService } from '../user-service';
 
 @Component({
   selector: 'app-auth',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, RouterLink, RouterLinkActive],
   templateUrl: './auth.html',
   styleUrl: './auth.css',
 })
@@ -17,13 +16,13 @@ export class AuthComponent {
   message: string = '';
   isConnected: boolean = false;
   router = inject(Router);
-  authService = inject(AuthService);
+  userService = inject(UserService);
   seConnecter() {
-    this.authService.findByPseudoAndPassword(this.user).subscribe({
-      next: (value) => {
-        this.isConnected = true;
+    this.userService.findByPseudoAndPassword(this.user).subscribe({
+      next: (token) => {
         localStorage.setItem('user', JSON.stringify(this.user));
-        localStorage.setItem('token', JSON.stringify(value));
+        localStorage.setItem('token', JSON.stringify(token));
+        this.isConnected = true;
         this.router.navigateByUrl('/');
       },
       error: (error) => {

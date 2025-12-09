@@ -1,0 +1,9 @@
+{
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "angular.suggest.includeAutomaticOptionalChainCompletions": true,
+  "javascript.suggest.includeAutomaticOptionalChainCompletions": true,
+  "typescript.suggest.includeAutomaticOptionalChainCompletions": true,
+  "angular.log": "verbose",
+  "typescript.tsdk": "node_modules\\typescript\\lib"
+}
