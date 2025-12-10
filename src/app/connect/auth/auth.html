@@ -24,8 +24,8 @@
       required
     />
   </div>
-  @if(message){
-  <p class="error">{{ message }}</p>
+  @if(message()){
+  <p class="error">{{ message() }}</p>
   }
   <input class="actions" type="submit" value="Se connecter" [disabled]="form.invalid" />
 </form>

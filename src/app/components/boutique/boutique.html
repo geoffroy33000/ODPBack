@@ -1,9 +1,9 @@
 <div class="boutiqueContainer container-fluid vh-100">
   <h2 class="text-center">Bienvenue dans notre boutique !</h2>
-  <div class="d-flex justify-content-between productContainer">
+  <div class="d-flex justify-content-between productContainer row">
     @if (!erreur()) {
       @for (p of produits(); track $index) {
-        <div>
+        <div class="col-4">
           <a [routerLink]="['/product', p.id]" class="text-decoration-none text-dark">
 
 

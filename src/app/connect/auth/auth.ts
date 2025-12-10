@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { User } from '../../models/user';
 import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +14,7 @@ import { LoginLogoutService } from '../../services/login-logout';
 })
 export class AuthComponent {
   user: User = { pseudo: '', password: '' };
-  message: string = '';
+  message=signal<string>("");
   router = inject(Router);
   userService = inject(UserService);
   logService = inject(LoginLogoutService);
@@ -28,7 +28,7 @@ export class AuthComponent {
       },
       error: (error) => {
         console.log(error);
-        this.message = "Vous n'êtes pas connu de nos services, inscrivez-vous!";
+        this.message.set("Vous n'êtes pas connu de nos services, inscrivez-vous!");
       },
     });
   }
