@@ -6,7 +6,6 @@ import {NgOptimizedImage} from '@angular/common';
   selector: 'app-header',
   imports: [
     RouterLink,
-    NgOptimizedImage
   ],
   templateUrl: './header.html',
   styleUrl: './header.css',

@@ -1,0 +1,15 @@
+<div class="admin-layout">
+  <aside class="adminNavContainer" role="navigation" aria-label="Navigation principale">
+    <div class="nav-inner">
+      <nav class="nav-list" aria-label="Menu principal">
+        <a class="navbar-item" routerLink="/admin/produits" >Produits</a>
+        <a class="navbar-item" routerLink="/admin/category" >Catégories</a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="adminMain" role="main">
+    <h2 class="text-center">Zone admin</h2>
+    <router-outlet></router-outlet>
+  </main>
+</div>
