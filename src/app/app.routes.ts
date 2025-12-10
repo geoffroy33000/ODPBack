@@ -15,11 +15,12 @@ import {
   AdminUserDetailsFormComponent
 } from './components/admin/user/admin/admin-user-details-form/admin-user-details-form';
 import {AdminUserDetailsComponent} from './components/admin/user/admin/admin-user-details/admin-user-details';
+import { authGuard } from './connect/auth/auth-guard';
 
 export const routes: Routes = [
   {path: '', component: HomeComponent},
-  {path: 'boutique', component: BoutiqueComponent},
-  {path: 'product/:id', component: ProductDetailsComponent},
+  {path: 'boutique', component: BoutiqueComponent, canActivate: [authGuard]},
+  {path: 'product/:id', component: ProductDetailsComponent, canActivate: [authGuard]},
   {path: 'admin',component:AdminComponent, children: [
       { path: '', redirectTo: 'produits', pathMatch: 'full' }, // <- redirection ajoutée
       {path: 'produits', component: AdminProductComponent},
@@ -28,11 +29,9 @@ export const routes: Routes = [
       {path: 'category/:id', component: AdminCategoryDetailsComponent},
       {path: 'user', component: AdminUserComponent},
       {path: 'user/:id', component: AdminUserDetailsComponent},
-    ]},
+    ], canActivate: [authGuard]},
+
   { path: 'panier', component: CartComponent },
-  { path: '', component: HomeComponent },
-  { path: 'boutique', component: BoutiqueComponent },
-  { path: 'product/:id', component: ProductDetailsComponent },
   { path: 'inscription', component: InscriptionComponent },
   { path: 'connexion', component: AuthComponent },
 ];

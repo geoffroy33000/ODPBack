@@ -1,7 +1,7 @@
 import { CanActivateFn, Router } from '@angular/router';
 import { inject } from '@angular/core';
 
-export const authGuardGuard: CanActivateFn = (route, state) => {
+export const authGuard: CanActivateFn = (route, state) => {
   const user = localStorage.getItem('user');
   const router = inject(Router)
   if (user) {
@@ -9,5 +9,5 @@ export const authGuardGuard: CanActivateFn = (route, state) => {
     return true;
   }
   // ici l'utilisateur n'est pas authentifié
-  return router.createUrlTree(['/auth'])
+  return router.createUrlTree(['/connexion'])
 };
