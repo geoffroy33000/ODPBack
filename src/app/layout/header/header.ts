@@ -1,11 +1,12 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { NgOptimizedImage } from '@angular/common';
 import { LoginLogoutService } from '../../services/login-logout';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, NgOptimizedImage],
+  imports: [
+    RouterLink,
+  ],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })

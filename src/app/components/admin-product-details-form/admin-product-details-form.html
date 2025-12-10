@@ -1,0 +1,100 @@
+<form #productForm="ngForm" (ngSubmit)="envoyer()" (cancel)="cancel()" novalidate class="product-form"
+      aria-label="Formulaire produit">
+  <fieldset>
+    <legend>Édition produit</legend>
+
+    <div class="field">
+      <label for="name">Nom</label>
+      <input id="name" name="name" type="text" required minlength="2"
+             [(ngModel)]="product().name" #name="ngModel" aria-required="true"/>
+      @if (name.invalid && name.touched) {
+        <div class="error">Le nom est requis (min 2 caractères).</div>
+
+      }
+    </div>
+
+    <div class="field">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="4"
+                [(ngModel)]="product().description" #description="ngModel"></textarea>
+      @if (description.invalid && description.touched) {
+        <div class="error">La description est requise.</div>
+      }
+    </div>
+
+    <div class="field">
+      <label for="composition">Composition</label>
+      <textarea id="composition" name="composition" rows="3"
+                [(ngModel)]="product().composition" #composition="ngModel"></textarea>
+      @if (composition.invalid && composition.touched) {
+        <div class="error">La composition est requise.</div>
+      }
+    </div>
+
+    <div class="field">
+      <label for="idealFor">Idéal pour</label>
+      <textarea id="idealFor" name="idealFor" type="text" [(ngModel)]="product().idealFor"
+                #idealFor="ngModel"></textarea>
+      @if (idealFor.invalid && idealFor.touched) {
+        <div class="error">Le champ 'Idéal pour' est requis.</div>
+      }
+    </div>
+
+    <div class="field">
+      <label for="theLittleExtra">Le petit plus</label>
+      <textarea id="theLittleExtra" name="theLittleExtra" type="text" [(ngModel)]="product().theLittleExtra"
+                #theLittleExtra="ngModel"></textarea>
+      @if (theLittleExtra.invalid && theLittleExtra.touched) {
+        <div class="error">Le champ 'Le petit plus' est requis.</div>
+      }
+    </div>
+
+    <div class="field">
+      <label for="preparation">Préparation</label>
+      <textarea id="preparation" name="preparation" rows="3"
+                [(ngModel)]="product().preparation" #preparation="ngModel"></textarea>
+
+    </div>
+
+    <!-- <div class="field">
+       <label>Catégories</label>
+       <div class="categories" role="group" aria-label="Catégories produit">
+         <label class="category-item" *ngFor="let c of allCategories">
+           <input type="checkbox"
+                  [checked]="product().category?.some(cat => cat.id === c.id)"
+                  (change)="toggleCategory(c, $event.target.checked)" />
+           {{ c.name }}
+         </label>
+       </div>
+       <small class="hint">Sélectionnez une ou plusieurs catégories.</small>
+     </div>-->
+
+    <div class="row">
+      <div class="field">
+        <label for="weight">Poids (g)</label>
+        <input id="weight" name="weight" type="number" min="0" step="0.01"
+               [(ngModel)]="product().weight" #weight="ngModel" required/>
+        @if (weight.invalid && weight.touched) {
+
+          <div class="error">Poids valide requis.</div>
+        }
+      </div>
+
+      <div class="field">
+        <label for="price">Prix (€)</label>
+        <input id="price" name="price" type="number" min="0" step="0.01"
+               [(ngModel)]="product().price" #price="ngModel" required/>
+        @if (price.invalid && price.touched) {
+
+          <div class="error">Prix valide requis.</div>
+        }
+      </div>
+    </div>
+
+
+    <div class="actions">
+      <button type="submit" [disabled]="productForm.invalid">Enregistrer</button>
+      <button type="button" (click)="cancel()">Annuler</button>
+    </div>
+  </fieldset>
+</form>
