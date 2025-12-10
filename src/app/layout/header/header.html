@@ -21,6 +21,7 @@
     </nav>
   </div>
   <div class="cartContainer mx-5">
-    <i class="fa-solid fa-basket-shopping fa-xl"></i>
+    <a routerLink="/panier"><i class="fa-solid fa-basket-shopping fa-xl"></i></a>
+    <!-- <span class="cart-badge" *ngIf="cartItemCount$ | async as count">{{ count }}</span> -->
   </div>
 </div>
