@@ -1,7 +1,7 @@
 <div class="productDetailsContainer">
     <div class="productDetailsImgContainer text-center">
       <img
-        [src]="`img/` + produit().name.replaceAll(' ', '').trim() + `.png`"
+        [src]="`img/` + produit().name.replace(' ', '').trim() + `.png`"
         alt="Image de {{ produit().name.replace(' ', '').trim() }}"
         class="img-fluid"
       />

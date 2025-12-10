@@ -1,28 +1,29 @@
 import { Component, inject } from '@angular/core';
 import { User } from '../../models/user';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { UserService } from '../user-service';
+import { LoginLogoutService } from '../../services/login-logout';
 
 @Component({
   selector: 'app-auth',
-  imports: [CommonModule, FormsModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, FormsModule, RouterLink],
   templateUrl: './auth.html',
   styleUrl: './auth.css',
 })
 export class AuthComponent {
   user: User = { pseudo: '', password: '' };
   message: string = '';
-  isConnected: boolean = false;
   router = inject(Router);
   userService = inject(UserService);
+  logService = inject(LoginLogoutService);
   seConnecter() {
     this.userService.findByPseudoAndPassword(this.user).subscribe({
       next: (token) => {
         localStorage.setItem('user', JSON.stringify(this.user));
         localStorage.setItem('token', JSON.stringify(token));
-        this.isConnected = true;
+        this.logService.isConnected(true);
         this.router.navigateByUrl('/');
       },
       error: (error) => {

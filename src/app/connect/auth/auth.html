@@ -1,25 +1,12 @@
 <h1>Se connecter</h1>
-<nav>
-  <ul class="list-group">
-    <li routerLinkActive="active">
-      <a href="/" class="list-group-item">Accueil</a>
-    </li>
-    <li [hidden]="isConnected" routerLinkActive="active">
-      <a href="/connexion" class="list-group-item">Connexion</a>
-    </li>
-    <li [hidden]="!isConnected" routerLinkActive="active">
-      <a href="/deconnexion" class="list-group-item">Déconnexion</a>
-    </li>
-  </ul>
-</nav>
 <form (ngSubmit)="seConnecter()" #form="ngForm">
     <div>
         <label class="form-label" for="username">Nom d'utilisateur</label>
-        <input type="text" id="username" name="username" class="form-control" minlength="2" maxlength="50" required pattern="\D+" [(ngModel)]="user.pseudo" #username="ngModel" />
+        <input type="text" id="username" name="username" class="form-control" required [(ngModel)]="user.pseudo" #username="ngModel" />
     </div>
     <div>
         <label class="form-label" for="password">Mot de passe</label>
-        <input type="password" id="password" name="password" class="form-control" [(ngModel)]="user.password" #password="ngModel" pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@/:#?!&]).+$" minlength="8" required/>
+        <input type="password" id="password" name="password" class="form-control" [(ngModel)]="user.password" #password="ngModel" required/>
     </div>
     <input type="submit" value="Se connecter" [disabled]="form.invalid"/>
 </form>

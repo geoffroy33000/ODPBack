@@ -10,7 +10,7 @@
       minlength="2"
       maxlength="50"
       required
-      pattern="\D+"
+      pattern="\\D+"
       [(ngModel)]="user.lastName"
       #lastname="ngModel"
     />
@@ -31,7 +31,7 @@
       minlength="2"
       maxlength="50"
       required
-      pattern="\D+"
+      pattern="\\D+"
       [(ngModel)]="user.firstName"
       #firstname="ngModel"
     />
@@ -52,7 +52,7 @@
       minlength="2"
       maxlength="50"
       required
-      pattern="\D+"
+      pattern="\\D+"
       [(ngModel)]="user.pseudo"
       #username="ngModel"
     />
@@ -72,7 +72,7 @@
       class="form-control"
       [(ngModel)]="user.password"
       #password="ngModel"
-      pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@/:#?!&]).+$"
+      pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@:#?!&]).+$"
       minlength="8"
       required
     />

@@ -5,7 +5,7 @@
   "compilerOptions": {
     "outDir": "./out-tsc/app",
     "types": [],
-    "lib": ["es2020", "dom"]
+    "lib": ["es2021", "dom"]
     
   },
    "files": [

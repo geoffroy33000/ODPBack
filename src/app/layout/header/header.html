@@ -1,24 +1,22 @@
 <div class="headerContainer fixed-top">
   <div class="img-fluid mx-5">
     <a routerLink="/">
-      <img src="img/logoODP.png" alt="logo" height="50" width="50"/>
+      <img src="img/logoODP.png" alt="logo" height="50" width="50" />
     </a>
   </div>
   <div class="navContainer">
-    <nav class="navbar ">
+    <nav class="navbar">
       <div class="navbar-brand">
-        <a class="navbar-item" routerLink="/">
-          Accueil
-        </a>
-        <a class="navbar-item" routerLink="/boutique">
-          Boutique
-        </a>
-        <a class="navbar-item" routerLink="/tisane-personnalisee">
-          Tisane personnalisée
-        </a>
-        <a class="navbar-item" routerLink="/about">
-          blog
-        </a>
+        <a class="navbar-item" routerLink="/"> Accueil </a>
+        <a class="navbar-item" routerLink="/boutique"> Boutique </a>
+        <a class="navbar-item" routerLink="/tisane-personnalisee"> Tisane personnalisée </a>
+        <a class="navbar-item" routerLink="/about"> blog </a>
+        <button type="button" class="btn btn-link" [hidden]="isConnected()" (click)="login()">
+          Se connecter
+        </button>
+        <button type="button" class="btn btn-link" [hidden]="!isConnected()" (click)="logout()">
+          Déconnexion
+        </button>
       </div>
     </nav>
   </div>
@@ -26,4 +24,3 @@
     <i class="fa-solid fa-basket-shopping fa-xl"></i>
   </div>
 </div>
-
