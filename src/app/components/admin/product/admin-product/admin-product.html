@@ -3,9 +3,9 @@
 <div class="boutiqueContainer container-fluid vh-100">
   <button class="btn btn-outline-dark my-5 homeTextButton" (click)="create()">Créer un produit</button>
   @if (isCreating) {
-    <app-admin-product-details-form [(product)]="product" (onCancel)="cancel()" (onSubmit)="save(product())"></app-admin-product-details-form>
+    <app-admin-product-details-form [(product)]="product" (onCancel)="cancel()" (onSubmit)="save(product())" ></app-admin-product-details-form>
   }
-  <div class="d-flex justify-content-between productContainer">
+  <div class="d-flex justify-content-start productContainer flex-wrap gap-5">
     @if (!erreur()) {
       @for (p of produits(); track $index) {
         <div>

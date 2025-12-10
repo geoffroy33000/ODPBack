@@ -3,6 +3,7 @@ import {Product} from '../../../../models/product';
 import {ProduitService} from '../../../../services/produit.service';
 import {RouterLink} from '@angular/router';
 import {AdminProductDetailsFormComponent} from '../admin-product-details-form/admin-product-details-form';
+import {CategoryService} from '../../../../services/category';
 
 @Component({
   selector: 'app-admin-product',
@@ -36,6 +37,8 @@ export class AdminProductComponent implements OnInit {
   erreur = signal<string | null>(null);
 
   ps = inject(ProduitService)
+
+  cs = inject(CategoryService)
 
   ngOnInit() {
     this.ps.findAll().subscribe({
