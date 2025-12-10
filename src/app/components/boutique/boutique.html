@@ -1,15 +1,15 @@
 <div class="boutiqueContainer container-fluid vh-100">
   <h2 class="text-center">Bienvenue dans notre boutique !</h2>
-  <div class="d-flex justify-content-between productContainer row">
+  <div class="d-flex justify-content-start productContainer row">
     @if (!erreur()) {
       @for (p of produits(); track $index) {
-        <div class="col-4">
+        <div class="card col-4">
           <a [routerLink]="['/product', p.id]" class="text-decoration-none text-dark">
 
 
           <img [src]="`img/` + p.name.replaceAll(' ', '').trim() + `.png`"
                alt="Image de {{ p.name.replace(' ', '').trim() }}"
-               class="my-2"
+               class="img-fluid my-2"
           />
           <p class="text-center">{{ p.name }}</p>
           <p class="text-center">{{ p.price }} €</p>
