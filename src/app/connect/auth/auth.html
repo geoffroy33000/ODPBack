@@ -24,8 +24,11 @@
       required
     />
   </div>
+  @if(message){
+  <p class="error">{{ message }}</p>
+  }
   <input class="actions" type="submit" value="Se connecter" [disabled]="form.invalid" />
 </form>
 <div class="link">
-    <a routerLink="/inscription">Créer un compte</a>
+  <a routerLink="/inscription">Créer un compte</a>
 </div>
