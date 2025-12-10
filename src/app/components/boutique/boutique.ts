@@ -26,7 +26,7 @@ export class BoutiqueComponent implements OnInit {
       },
       error: (err) => {
         console.log(err);
-        this.erreur.set("problème lors du chargement des personnes ");
+        this.erreur.set("problème lors du chargement des produits ");
       }
     })
   }

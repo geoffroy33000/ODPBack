@@ -1,0 +1,32 @@
+<div>
+    <div>
+        <span>
+            <strong>Panier</strong>
+            <!-- {{ orderlines.length }} article{{ orderlines.length > 1 ? 's' : '' }} -->
+        </span>
+    </div>
+    <hr />
+    <div>
+        @for (ol of orderlines(); track $index) {
+        <div>
+            <span>{{ ol.productId }}</span>
+            <!-- <span>{{ol.quantity}} x {{ol.product.price | currency:'EUR'}}</span> -->
+        </div>
+        }
+    </div>
+    <hr />
+    <div>
+        <input type="text" placeholder="Saisissez un code promo">
+        <button>Appliquer</button>
+    </div>
+    <hr />
+    <div>
+        <span>Total estimé </span> <span>20,00 €</span>
+        <p>
+            Les taxes et les frais d’expédition sont calculés au moment du paiement.
+        </p>
+        <button>Page de paiement</button>
+        <button>Voir le panier</button>
+        <p>Paiement sécurisé</p>
+    </div>
+</div>
