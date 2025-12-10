@@ -1,0 +1,43 @@
+<h4>Liste des produits présents:</h4>
+
+<div class="boutiqueContainer container-fluid vh-100">
+  <button class="btn btn-outline-dark my-5 homeTextButton" (click)="create()">Créer un produit</button>
+  @if (isCreating) {
+    <app-admin-product-details-form [(product)]="product" (onCancel)="cancel()" (onSubmit)="save(product())"></app-admin-product-details-form>
+  }
+  <div class="d-flex justify-content-between productContainer">
+    @if (!erreur()) {
+      @for (p of produits(); track $index) {
+        <div>
+
+
+            <img [src]="`img/` + p.name.replaceAll(' ', '').trim() + `.png`"
+                 alt="Image de {{ p.name.replace(' ', '').trim() }}"
+                 class="my-2"
+            />
+            <p class="text-center">{{p.name}}</p>
+            <div class="d-flex flex-column">
+              <button type="button" class="btn btn-outline-dark my-2 homeTextButton">
+                <a [routerLink]="['/admin/produit', p.id]" class="homeTextButtonLink">
+                  Modifier
+                </a>
+              </button>
+              <button type="button" class="btn btn-outline-dark homeTextButton">
+                <a (click)="delete(p.id)" class="homeTextButtonLink">
+                  Supprimer
+                </a>
+              </button>
+            </div>
+        </div>
+      } @empty {
+        <p class="erreur">La liste est vide.</p>
+      }
+    } @else {
+      <p class="erreur text-danger">
+        <i class="fa-solid fa-ban"></i> {{ erreur() }}<i class="fa-solid fa-ban"></i>
+      </p>
+    }
+  </div>
+</div>
+
+
