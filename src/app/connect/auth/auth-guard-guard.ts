@@ -9,5 +9,5 @@ export const authGuardGuard: CanActivateFn = (route, state) => {
     return true;
   }
   // ici l'utilisateur n'est pas authentifié
-  return router.createUrlTree(['/auth'])
+  return router.createUrlTree(['/connexion'])
 };

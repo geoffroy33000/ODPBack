@@ -21,9 +21,6 @@ export const routes: Routes = [
       {path: 'category', component: AdminCategoryComponent},
     ]},
   { path: 'panier', component: CartComponent },
-  { path: '', component: HomeComponent },
-  { path: 'boutique', component: BoutiqueComponent },
-  { path: 'product/:id', component: ProductDetailsComponent },
   { path: 'inscription', component: InscriptionComponent },
   { path: 'connexion', component: AuthComponent },
 ];
