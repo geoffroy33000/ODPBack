@@ -1,10 +1,10 @@
-<div class="boutiqueContainer container-fluid vh-100">
+<div class="boutiqueContainer container-fluid">
   <h2 class="text-center">Bienvenue dans notre boutique !</h2>
   <div class="d-flex justify-content-start productContainer row">
-    <div>
+    <div class="my-3">
       <label>Catégorie</label>
       <select (change)="filter($event)">
-        <option value="-- sélectionner une catégorie --">-- sélectionner une catégorie --</option>
+        <option value="-- toutes --">-- toutes --</option>
         @for(c of categories; track $index){
         <option [value]="c.name">{{c.name}}</option>
         }

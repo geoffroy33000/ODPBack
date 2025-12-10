@@ -31,7 +31,7 @@ export class BoutiqueComponent implements OnInit {
 
   filter(event: Event) {
     const category = (event.target! as HTMLSelectElement).value;
-    if (category != '-- sélectionner une catégorie --') {
+    if (category != '-- toutes --') {
       this.ps.findByCategory(category).subscribe({
         next: (res) => {
           this.produits.set(res);
