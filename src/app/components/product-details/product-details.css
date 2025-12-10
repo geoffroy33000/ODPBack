@@ -1,0 +1,13 @@
+.productDetailsContainer {
+  background-color: #f3e8d8;
+}
+
+.homeTextButton {
+  height: 60px;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.productDetailsImgContainer > img {
+  height: 600px
+}

@@ -1,0 +1,39 @@
+<div class="productDetailsContainer">
+    <div class="productDetailsImgContainer text-center">
+      <img
+        [src]="`img/` + produit().name.replaceAll(' ', '').trim() + `.png`"
+        alt="Image de {{ produit().name.replace(' ', '').trim() }}"
+        class="img-fluid"
+      />
+    </div>
+  <div class="productDetailsInfosContainer container d-flex ">
+    <div class="col-4 offset-2 my-5">
+      <h2>{{ produit().name }}</h2>
+      @for (cat of produit().category; track $index) {
+        <p class="badge bg-secondary me-2">{{ cat.name }}</p>
+      }
+      <h6>📝 Description: </h6>
+      <p class="description">{{ produit().description }}</p>
+      <h6>🌱 Composition & bienfaits traditionnels:</h6>
+      <p class="description">{{ produit().composition }}</p>
+      <h6>💡 Idéal pour: </h6>
+      <p>{{produit().idealFor}}</p>
+      <h6>💚 Astuce Océan de Plantes: </h6>
+      <p>{{produit().theLittleExtra}}</p>
+      <h6>📌 Conseils d’utilisation</h6>
+      <p>{{produit().preparation}}</p>
+
+    </div>
+    <div class="productDetailsActions col-4 my-5 offset-1">
+      <h2 class="price h4">{{ produit().price }} €</h2>
+      <h4>Poids: {{produit().weight}}</h4>
+
+      <button type="button" class="btn btn-outline-dark my-5 homeTextButton">
+          Ajouter au panier
+      </button>
+
+    </div>
+  </div>
+
+
+</div>
