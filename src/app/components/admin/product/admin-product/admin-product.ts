@@ -1,6 +1,6 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
-import {Product} from '../../models/product';
-import {ProduitService} from '../../services/produit.service';
+import {Product} from '../../../../models/product';
+import {ProduitService} from '../../../../services/produit.service';
 import {RouterLink} from '@angular/router';
 import {AdminProductDetailsFormComponent} from '../admin-product-details-form/admin-product-details-form';
 
@@ -51,7 +51,6 @@ export class AdminProductComponent implements OnInit {
   }
 
   create() {
-    console.log("create")
     this.isCreating = true;
   }
 

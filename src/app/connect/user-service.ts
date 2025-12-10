@@ -10,8 +10,8 @@ import { HttpClient } from '@angular/common/http';
 export class UserService {
   url: string = 'http://localhost:8080/api/users/auth/';
   http = inject(HttpClient);
-  save(user: User): Observable<void>{
-    return this.http.post<void>(this.url+"register", user)
+  save(user: User): Observable<User>{
+    return this.http.post<User>(this.url+"register", user)
   }
   findByPseudoAndPassword(user: User): Observable<Token> {
     return this.http.post<Token>(this.url+"login", user);

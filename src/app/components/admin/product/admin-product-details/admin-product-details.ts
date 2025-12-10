@@ -1,7 +1,7 @@
 import {Component, inject, input, model, OnInit} from '@angular/core';
-import {Product} from '../../models/product';
+import {Product} from '../../../../models/product';
 import {FormsModule} from '@angular/forms';
-import {ProduitService} from '../../services/produit.service';
+import {ProduitService} from '../../../../services/produit.service';
 import {AdminProductDetailsFormComponent} from '../admin-product-details-form/admin-product-details-form';
 import {Router} from '@angular/router';
 

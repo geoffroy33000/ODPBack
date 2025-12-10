@@ -1,6 +1,7 @@
 import { Token } from "@angular/compiler";
 
 export interface User {
+    id?: number;
     pseudo: string;
     password: string;
     lastName?: string;

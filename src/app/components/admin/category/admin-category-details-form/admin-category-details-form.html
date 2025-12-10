@@ -1,0 +1,21 @@
+<form #categoryForm="ngForm" (ngSubmit)="envoyer()" (cancel)="cancel()" novalidate class="product-form"
+      aria-label="Formulaire catégorie">
+  <fieldset>
+    <legend>Édition catégorie</legend>
+
+    <div class="field">
+      <label for="name">Nom</label>
+      <input id="name" name="name" type="text" required minlength="2"
+             [(ngModel)]="category().name" #name="ngModel" aria-required="true"/>
+      @if (name.invalid && name.touched) {
+        <div class="error">Le nom est requis (min 2 caractères).</div>
+
+      }
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="categoryForm.invalid">Enregistrer</button>
+      <button type="button" (click)="cancel()">Annuler</button>
+    </div>
+  </fieldset>
+</form>

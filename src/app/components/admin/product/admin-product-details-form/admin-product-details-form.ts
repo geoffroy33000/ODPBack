@@ -1,5 +1,5 @@
 import {Component, model, output} from '@angular/core';
-import {Product} from '../../models/product';
+import {Product} from '../../../../models/product';
 import {FormsModule} from '@angular/forms';
 
 @Component({

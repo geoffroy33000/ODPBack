@@ -1,0 +1,87 @@
+<form #userForm="ngForm" (ngSubmit)="envoyer()" (cancel)="cancel()" novalidate class="product-form"
+      aria-label="Formulaire utilisateur">
+  <fieldset>
+    <legend>Édition utilisateur</legend>
+
+    <div class="field">
+      <label for="pseudo">Pseudo:</label>
+      <input id="pseudo" name="pseudo" type="text" required minlength="2"
+             [(ngModel)]="user().pseudo" #pseudo="ngModel" aria-required="true"/>
+      @if (pseudo.invalid && pseudo.touched) {
+        <div class="error">Le pseudo est requis (min 2 caractères).</div>
+
+      }
+    </div>
+
+    <div class="field">
+      <label for="lastName">Nom de famille:</label>
+      <input id="lastName" name="lastName" type="text" required minlength="2"
+             [(ngModel)]="user().lastName" #lastName="ngModel" aria-required="true"/>
+      @if (lastName.invalid && lastName.touched) {
+        <div class="error">Le nom de famille est requis.</div>
+      }
+    </div>
+
+    <div class="field">
+      <label for="firstName">Prénom:</label>
+      <input id="firstName" name="firstName" type="text" required minlength="2"
+             [(ngModel)]="user().firstName" #firstName="ngModel" aria-required="true"/>
+      @if (firstName.invalid && firstName.touched) {
+        <div class="error">Le prénom est requis.</div>
+      }
+    </div>
+
+    <div class="field">
+      <label for="email">Email:</label>
+      <input id="email" name="email" type="email" required minlength="2"
+             [(ngModel)]="user().email" #email="ngModel" aria-required="true"/>
+      @if (email.invalid && email.touched) {
+        <div class="error">L'email est requis.</div>
+      }
+    </div>
+
+    <div class="field">
+      <label for="password">Mot de passe:</label>
+      <input id="password" name="password" type="password" required minlength="2"
+             [(ngModel)]="user().password" #password="ngModel" aria-required="true"/>
+      @if (password.invalid && password.touched) {
+        <div class="error">Le mot de passe est requis.</div>
+      }
+    </div>
+
+    <div class="field">
+      <label for="adressDetails">Adresse:</label>
+      <input id="adressDetails" name="adressDetails" type="text" required minlength="2"
+             [(ngModel)]="user().adressDetails" #adressDetails="ngModel" aria-required="true"/>
+      @if (adressDetails.invalid && adressDetails.touched) {
+        <div class="error">L'adresse est requise.</div>
+      }
+
+    </div>
+
+    <div class="field">
+      <label for="city">Ville:</label>
+      <input id="city" name="city" type="text" required minlength="2"
+             [(ngModel)]="user().city" #city="ngModel" aria-required="true"/>
+      @if (city.invalid && city.touched) {
+        <div class="error">La ville est requise.</div>
+      }
+
+    </div>
+
+    <div class="field">
+      <label for="postalCode">Code Postal:</label>
+      <input id="postalCode" name="postalCode" type="text" required minlength="2"
+             [(ngModel)]="user().postalCode" #postalCode="ngModel" aria-required="true"/>
+      @if (postalCode.invalid && postalCode.touched) {
+        <div class="error">Le code postal est requis.</div>
+      }
+
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="userForm.invalid">Enregistrer</button>
+      <button type="button" (click)="cancel()">Annuler</button>
+    </div>
+  </fieldset>
+</form>
