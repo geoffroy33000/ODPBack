@@ -4,6 +4,7 @@ import { OrderLine } from '../../models/order-line';
 import { selectOrderLines, selectTotalPrice } from '../../stores/cart/cart.selector';
 import { clear, load, remove, updateQuantity } from '../../stores/cart/cart.action';
 import { OrderLineService } from '../../services/order-line';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-cart',
@@ -15,6 +16,7 @@ export class CartComponent {
   orderlines = signal<OrderLine[]>([]);
   total = 0
 
+  router = inject(Router)
   olService = inject(OrderLineService)
 
   constructor(private store: Store) {
@@ -58,5 +60,11 @@ export class CartComponent {
 
   clear() {
     this.store.dispatch(clear())
+  }
+
+  paiement() {
+    alert("Votre commande a été prise en compte !");
+    this.clear();
+    this.router.navigate(['/']);
   }
 }
