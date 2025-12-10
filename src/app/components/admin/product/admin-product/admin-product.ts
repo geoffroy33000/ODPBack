@@ -1,8 +1,9 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
-import {Product} from '../../models/product';
-import {ProduitService} from '../../services/produit.service';
+import {Product} from '../../../../models/product';
+import {ProduitService} from '../../../../services/produit.service';
 import {RouterLink} from '@angular/router';
 import {AdminProductDetailsFormComponent} from '../admin-product-details-form/admin-product-details-form';
+import {CategoryService} from '../../../../services/category';
 
 @Component({
   selector: 'app-admin-product',
@@ -37,6 +38,8 @@ export class AdminProductComponent implements OnInit {
 
   ps = inject(ProduitService)
 
+  cs = inject(CategoryService)
+
   ngOnInit() {
     this.ps.findAll().subscribe({
       next: res => {
@@ -51,7 +54,6 @@ export class AdminProductComponent implements OnInit {
   }
 
   create() {
-    console.log("create")
     this.isCreating = true;
   }
 

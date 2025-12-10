@@ -56,18 +56,19 @@
 
     </div>
 
-    <!-- <div class="field">
-       <label>Catégories</label>
-       <div class="categories" role="group" aria-label="Catégories produit">
-         <label class="category-item" *ngFor="let c of allCategories">
-           <input type="checkbox"
-                  [checked]="product().category?.some(cat => cat.id === c.id)"
-                  (change)="toggleCategory(c, $event.target.checked)" />
-           {{ c.name }}
-         </label>
-       </div>
-       <small class="hint">Sélectionnez une ou plusieurs catégories.</small>
-     </div>-->
+    <!--<div class="field" >
+      <label for="category">Catégorie</label>
+      <select id="category" name="category" required
+              [(ngModel)]="product().category" #category="ngModel" aria-required="true">
+        <option value="" disabled>Choisir une catégorie</option>
+        @for (c of categories(); track $index) {
+          <option [value]="c">{{ c.name }}</option>
+        }
+      </select>
+      @if (category.invalid && category.touched) {
+        <div class="error">La catégorie est requise.</div>
+      }
+    </div>-->
 
     <div class="row">
       <div class="field">

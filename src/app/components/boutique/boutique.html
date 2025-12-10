@@ -5,29 +5,37 @@
       <label>Catégorie</label>
       <select (change)="filter($event)">
         <option value="-- toutes --">-- toutes --</option>
-        @for(c of categories; track $index){
-        <option [value]="c.name">{{c.name}}</option>
+        @for (c of categories; track $index) {
+          <option [value]="c.name">{{ c.name }}</option>
         }
       </select>
     </div>
-    @if (!erreur()) { @for (p of produits(); track $index) {
-    <div class="card col-4">
-      <a [routerLink]="['/product', p.id]" class="text-decoration-none text-dark">
-        <img
-          [src]="`img/` + p.name.replaceAll(' ', '').trim() + `.png`"
-          alt="Image de {{ p.name.replace(' ', '').trim() }}"
-          class="img-fluid my-2"
-        />
-        <p class="text-center">{{ p.name }}</p>
-        <p class="text-center">{{ p.price }} €</p>
-      </a>
+    <div class=" d-flex justify-content-start flex-wrap">
+      @if (!erreur()) {
+        @for (p of produits(); track $index) {
+          <div class="card col-4" style="width: 450px; height: 500px; margin: 50px; padding: 10px; border-radius: 20px">
+            <a [routerLink]="['/product', p.id]" class="text-decoration-none text-dark">
+
+              <div style="height: 300px">
+                <img
+                  [src]="`img/` + p.name.replaceAll(' ', '').trim() + `.png`"
+                  alt="Image de {{ p.name.replace(' ', '').trim() }}"
+                  class="img-fluid my-2"
+                />
+              </div>
+
+              <p class="text-center">{{ p.name }}</p>
+              <p class="text-center">{{ p.price }} €</p>
+            </a>
+          </div>
+        } @empty {
+          <p class="erreur">La liste est vide.</p>
+        }
+      } @else {
+        <p class="erreur text-danger">
+          <i class="fa-solid fa-ban"></i> {{ erreur() }}<i class="fa-solid fa-ban"></i>
+        </p>
+      }
     </div>
-    } @empty {
-    <p class="erreur">La liste est vide.</p>
-    } } @else {
-    <p class="erreur text-danger">
-      <i class="fa-solid fa-ban"></i> {{ erreur() }}<i class="fa-solid fa-ban"></i>
-    </p>
-    }
   </div>
 </div>
