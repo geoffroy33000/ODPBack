@@ -12,8 +12,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes, withComponentInputBinding()),
     provideStore(),
-    provideState({ name: 'cart', reducer: cartReducer })
-  ]
+    provideState({ name: 'cart', reducer: cartReducer }),
     provideHttpClient(withInterceptorsFromDi(), withInterceptors([authInterceptor])),
   ],
 };
