@@ -1,6 +1,6 @@
-<h1>S'inscrire</h1>
+<h1 class="text-center">S'inscrire</h1>
 <form (ngSubmit)="inscrire()" #form="ngForm">
-  <div>
+  <div class="field">
     <label class="form-label" for="lastname">Nom</label>
     <input
       type="text"
@@ -16,12 +16,12 @@
     />
   </div>
   @if (lastname.hasError('required')) {
-  <div class="alert alert-warning">Votre nom est obligatoire</div>
+  <div class="error">Votre nom est obligatoire</div>
   } @if(lastname.hasError('minlength') || lastname.hasError('maxlength') ||
   lastname.errors?.['pattern'] ){
-  <p class="alert alert-warning">Votre nom doit contenir entre 2 et 50 lettres</p>
+  <p class="error">Votre nom doit contenir entre 2 et 50 lettres</p>
   }
-  <div>
+  <div class="field">
     <label class="form-label" for="firstname">Prénom</label>
     <input
       type="text"
@@ -37,12 +37,12 @@
     />
   </div>
   @if (firstname.hasError('required')) {
-  <div class="alert alert-warning">Votre prénom est obligatoire</div>
+  <div class="error">Votre prénom est obligatoire</div>
   } @if(firstname.hasError('minlength') || firstname.hasError('maxlength') ||
   firstname.errors?.['pattern'] ){
-  <p class="alert alert-warning">Votre prénom doit contenir entre 2 et 50 lettres</p>
+  <p class="error">Votre prénom doit contenir entre 2 et 50 lettres</p>
   }
-  <div>
+  <div class="field">
     <label class="form-label" for="username">Pseudo</label>
     <input
       type="text"
@@ -58,12 +58,12 @@
     />
   </div>
   @if (username.hasError('required')) {
-  <div class="alert alert-warning">Votre pseudo est obligatoire</div>
+  <div class="error">Votre pseudo est obligatoire</div>
   } @if(username.hasError('minlength') || username.hasError('maxlength') ||
   username.errors?.['pattern'] ){
-  <p class="alert alert-warning">Votre pseudo doit contenir entre 2 et 50 lettres</p>
+  <p class="error">Votre pseudo doit contenir entre 2 et 50 lettres</p>
   }
-  <div>
+  <div class="field">
     <label class="form-label" for="password">Mot de passe</label>
     <input
       type="password"
@@ -78,16 +78,16 @@
     />
   </div>
   @if (password.hasError('required')) {
-  <div class="alert alert-warning">Votre nom est obligatoire</div>
+  <div class="error">Votre nom est obligatoire</div>
   } @if(password.hasError('minlength')){
-  <p class="alert alert-warning">Votre mot de passe doit contenir au moins 8 caractères</p>
+  <p class="error">Votre mot de passe doit contenir au moins 8 caractères</p>
   } @if(password.errors?.['pattern']){
-  <p class="alert alert-warning">
+  <p class="error">
     Votre mot de passe doit contenir au moins 1 majuscule, 1 minuscule, 1 chiffre et 1 caractère
     spécial ('@/:#?!&')
   </p>
   }
-  <div>
+  <div class="field">
     <label class="form-label" for="email">Email</label>
     <input
       type="email"
@@ -101,11 +101,11 @@
     />
   </div>
   @if (email.hasError('required')) {
-  <div class="alert alert-warning">Votre email est obligatoire</div>
+  <div class="error">Votre email est obligatoire</div>
   } @if( email.errors?.['pattern'] ){
-  <p class="alert alert-warning">Entrez une adresse email valide!</p>
+  <p class="error">Entrez une adresse email valide!</p>
   }
-  <div>
+  <div class="field">
     <label class="form-label" for="address">Adresse</label>
     <input
       type="text"
@@ -120,9 +120,9 @@
     />
   </div>
   @if (address.invalid) {
-  <div class="alert alert-warning">Votre adresse est obligatoire</div>
+  <div class="error">Votre adresse est obligatoire</div>
   }
-  <div>
+  <div class="field">
     <label class="form-label" for="city">Ville</label>
     <input
       type="text"
@@ -137,9 +137,9 @@
     />
   </div>
   @if (city.invalid) {
-  <div class="alert alert-warning">Veuillez saisir la ville</div>
+  <div class="error">Veuillez saisir la ville</div>
   }
-  <div>
+  <div class="field">
     <label class="form-label" for="code">Code postal</label>
     <input
       type="text"
@@ -155,7 +155,7 @@
     />
   </div>
   @if (code.invalid) {
-  <div class="alert alert-warning">Veuillez saisir le code postal</div>
+  <div class="error">Veuillez saisir le code postal</div>
   }
-  <input type="submit" value="S'inscrire" [disabled]="form.invalid" />
+  <input class="actions" type="submit" value="S'inscrire" [disabled]="form.invalid" />
 </form>

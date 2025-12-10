@@ -9,3 +9,61 @@
     padding: 8px 0;
     border-bottom: 1px solid #e0e0e0;
 }
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color: #222;
+}
+
+.field {
+  margin-bottom: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.field label {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.field input[type='text'],
+.field input[type='number'],
+.field a {
+  padding: 0.55rem 0.6rem;
+  border: 1px solid #dcdcdc;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 0.95rem;
+  transition: border-color 120ms, box-shadow 120ms;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: #6aa0ff;
+  box-shadow: 0 0 0 3px rgba(11, 99, 214, 0.08);
+}
+
+.actions {
+  padding: 0.55rem 0.85rem;
+  margin-right: 0.55rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: #0b63d6;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.actions[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #b00020;
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}

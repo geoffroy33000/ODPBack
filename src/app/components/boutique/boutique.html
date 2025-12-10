@@ -1,29 +1,33 @@
-<div class="boutiqueContainer container-fluid vh-100">
+<div class="boutiqueContainer container-fluid">
   <h2 class="text-center">Bienvenue dans notre boutique !</h2>
-  <div class="d-flex justify-content-between productContainer">
-    @if (!erreur()) {
-      @for (p of produits(); track $index) {
-        <div>
-          <a [routerLink]="['/product', p.id]" class="text-decoration-none text-dark">
-
-
-          <img [src]="`img/` + p.name.replaceAll(' ', '').trim() + `.png`"
-               alt="Image de {{ p.name.replace(' ', '').trim() }}"
-               class="my-2"
-          />
-          <p class="text-center">{{ p.name }}</p>
-          <p class="text-center">{{ p.price }} €</p>
-          </a>
-        </div>
-      } @empty {
-        <p class="erreur">La liste est vide.</p>
-      }
-    } @else {
-      <p class="erreur text-danger">
-        <i class="fa-solid fa-ban"></i> {{ erreur() }}<i class="fa-solid fa-ban"></i>
-      </p>
+  <div class="d-flex justify-content-start productContainer row">
+    <div class="my-3">
+      <label>Catégorie</label>
+      <select (change)="filter($event)">
+        <option value="-- toutes --">-- toutes --</option>
+        @for(c of categories; track $index){
+        <option [value]="c.name">{{c.name}}</option>
+        }
+      </select>
+    </div>
+    @if (!erreur()) { @for (p of produits(); track $index) {
+    <div class="card col-4">
+      <a [routerLink]="['/product', p.id]" class="text-decoration-none text-dark">
+        <img
+          [src]="`img/` + p.name.replaceAll(' ', '').trim() + `.png`"
+          alt="Image de {{ p.name.replace(' ', '').trim() }}"
+          class="img-fluid my-2"
+        />
+        <p class="text-center">{{ p.name }}</p>
+        <p class="text-center">{{ p.price }} €</p>
+      </a>
+    </div>
+    } @empty {
+    <p class="erreur">La liste est vide.</p>
+    } } @else {
+    <p class="erreur text-danger">
+      <i class="fa-solid fa-ban"></i> {{ erreur() }}<i class="fa-solid fa-ban"></i>
+    </p>
     }
   </div>
 </div>
-
-

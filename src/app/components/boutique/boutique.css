@@ -1,8 +1,19 @@
 .boutiqueContainer {
   background-color: #f3e8d8;
-
 }
 
 .productContainer {
-  margin-top: 32px;
+  margin: 32px;
 }
+
+.productContainer option {
+  text-align: center;
+}
+
+.card{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
