@@ -6,11 +6,15 @@
         </span>
     </div>
     <hr />
-    <div>
+    <div class="orderlinesContainer">
         @for (ol of orderlines(); track $index) {
-        <div>
-            <span>{{ ol.productId }}</span>
-            <!-- <span>{{ol.quantity}} x {{ol.product.price | currency:'EUR'}}</span> -->
+        <div class = "orderline-item">
+            <span>{{ ol.product.id }}</span>
+            <span>{{ ol.product.name }}</span>
+            <span>{{ ol.product.price }} €</span>
+            <span>Quantité: <input type="number" min="0" [value]="ol.quantity" (change)="updateQuantity(ol.product.id!, $event.target.valueAsNumber)"></span>
+            <span>{{ ol.product.price * ol.quantity }} €</span>
+            <button class="btn" (click)="removeOrderLine(ol.product.id!)"><i class="fa-solid fa-xmark"></i></button>
         </div>
         }
     </div>
@@ -21,12 +25,11 @@
     </div>
     <hr />
     <div>
-        <span>Total estimé </span> <span>20,00 €</span>
+        <span>Total estimé </span> <span> {{ total }} €</span>
         <p>
             Les taxes et les frais d’expédition sont calculés au moment du paiement.
         </p>
         <button class="actions">Page de paiement</button>
-        <button class="actions">Voir le panier</button>
         <p>Paiement sécurisé</p>
     </div>
 </div>

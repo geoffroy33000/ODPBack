@@ -1,6 +1,8 @@
+import { Product } from "./product";
+
 export interface OrderLine {
     commandId: number;
-    productId: number;
+    product: Product;
     price: number;
     quantity: number;
 }

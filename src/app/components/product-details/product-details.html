@@ -28,7 +28,8 @@
       <h2 class="price h4">{{ produit().price }} €</h2>
       <h4>Poids: {{produit().weight}}</h4>
 
-      <button type="button" class="btn btn-outline-dark my-5 homeTextButton">
+      <input type="number" [(ngModel)]="qte">
+      <button type="button" class="btn btn-outline-dark my-5 homeTextButton" (click)="addToCart()">
           Ajouter au panier
       </button>
 

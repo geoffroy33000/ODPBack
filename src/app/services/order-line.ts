@@ -26,7 +26,7 @@ export class OrderLineService {
   }
 
   update(orderLine: OrderLine): Observable<OrderLine> {
-    return this.http.put<OrderLine>(`${environment.BACKEND_URL}${this.path}/${orderLine.commandId}/${orderLine.productId}`, orderLine)
+    return this.http.put<OrderLine>(`${environment.BACKEND_URL}${this.path}/${orderLine.commandId}/${orderLine.product.id}`, orderLine)
   }
 
   remove(commandId: number, productId: number): Observable<void> {
