@@ -1,7 +1,7 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, Signal, signal } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { OrderLine } from '../../models/order-line';
-import { selectOrderLines } from '../../stores/cart/cart.selector';
+import { selectOrderLines, selectTotalPrice } from '../../stores/cart/cart.selector';
 import { clear, load, remove, updateQuantity } from '../../stores/cart/cart.action';
 import { OrderLineService } from '../../services/order-line';
 
@@ -13,13 +13,15 @@ import { OrderLineService } from '../../services/order-line';
 })
 export class CartComponent {
   orderlines = signal<OrderLine[]>([]);
+  total = 0
 
   olService = inject(OrderLineService)
 
   constructor(private store: Store) {
     store.select(selectOrderLines).subscribe(res => {
       this.orderlines.set(res);
-    })
+    });
+    this.getTotalPrice();
   }
   // ngOnInit(): void {
   //   this.olService.findAll().subscribe({
@@ -39,7 +41,11 @@ export class CartComponent {
 
   
 
-
+  getTotalPrice() {
+    this.store.select(selectTotalPrice).subscribe(total => {
+      this.total = total;
+    });
+  }
 
   removeOrderLine(productId: number) {
     this.store.dispatch(remove({ productId }));
@@ -47,6 +53,7 @@ export class CartComponent {
 
   updateQuantity(productId: number, quantity: number) {
     this.store.dispatch(updateQuantity({ productId, quantity }));
+    this.getTotalPrice();
   }
 
   clear() {
